@@ -19,11 +19,11 @@ Personal portfolio site: React 19 + Vite 8 + Tailwind v4, deployed to GitHub Pag
 
 ## Architecture
 
-- Entry flow: `src/main.tsx` → `src/App.tsx`, which stacks `src/components/sections/*` (Navbar, Hero, Experience, Projects, Skills, Footer).
+- Entry flow: `src/main.tsx` → `src/App.tsx`, which stacks `src/components/sections/*` (Navbar, Hero, Experience, Education, Projects, Skills, Footer).
 - Page copy and data (projects, experience, skills, contact links) are hardcoded inside each section component. Content edits happen there, not in a data layer or CMS.
 - Reusable UI primitives live in `src/components/ui/` (`Card`, `Accordion`, `Button`); combine Tailwind classes with `cn()` from `src/lib/utils.ts`.
 - Hero 3D is `src/components/3d/Hero3DView.tsx` (react-three-fiber `Canvas`) plus `HandModel.tsx`, which loads `public/hand.glb` via three's `GLTFLoader` and replaces its material. `HeroSection` lazy-loads it so three.js stays out of the main chunk; keep it inside `Suspense`.
-- In-page links target section ids `experience`, `projects`, `skills`, `contact` (Footer). Use `scrollToSection()` from `src/lib/scroll.ts` (it applies a viewport offset) and keep ids in sync when adding nav links.
+- In-page links target section ids `experience`, `education`, `projects`, `skills`, `contact` (Footer). Use `scrollToSection()` from `src/lib/scroll.ts` (it applies a viewport offset) and keep ids in sync when adding nav links.
 
 ## Project cards
 

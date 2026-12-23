@@ -16,6 +16,7 @@ I'm Faiz. I build things across web, mobile, and machine learning — from semi-
 
 - **Cursor-reactive 3D hero.** `public/hand.glb` is loaded with three.js, given a Bauhaus-red material, scaled and centred automatically, then rotated toward the pointer with `useFrame`.
 - **Experience accordion.** Three roles, one panel open at a time, built from the reusable `Accordion` primitive.
+- **Education.** Degree, honours, and English level.
 - **Featured projects.** Four large cards with a screenshot, description, tags, and links; every other project sits in a compact list behind a "Show more" button.
 - **Skills wall.** Four categories rendered as geometric chips — squares and pills in alternating colours.
 - **Contact block.** Availability message, email, and social links, with smooth in-page scrolling that accounts for the sticky navbar.
@@ -57,10 +58,10 @@ public/
   preview.png           # README screenshot and social link preview
 src/
   main.tsx              # entry point
-  App.tsx               # stacks the six sections; no router
+  App.tsx               # stacks the seven sections; no router
   index.css             # Tailwind import, theme tokens, Bauhaus utilities
   components/
-    sections/           # Navbar, Hero, Experience, Projects, Skills, Footer
+    sections/           # Navbar, Hero, Experience, Education, Projects, Skills, Footer
     3d/                 # Hero canvas and HandModel loader
     ui/                 # Card, Accordion, Button primitives
   lib/                  # cn() class merger, scrollToSection()
@@ -76,6 +77,7 @@ Page copy and data are hardcoded inside each section component — there is no c
 | ------------------------------------------------- | -------------------------------------------- |
 | Hero heading, intro line, and the three nav cards | `src/components/sections/HeroSection.tsx`    |
 | Experience entries                                | `src/components/sections/ExperienceSection.tsx` |
+| Degree and English level                          | `src/components/sections/EducationSection.tsx` |
 | Projects (copy, tags, demo and repo links)        | `src/components/sections/ProjectsSection.tsx` |
 | Skills categories                                 | `src/components/sections/SkillsSection.tsx`  |
 | Navbar links and logo                             | `src/components/sections/Navbar.tsx`         |
