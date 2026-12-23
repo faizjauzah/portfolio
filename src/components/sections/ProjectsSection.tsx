@@ -3,6 +3,16 @@ import { Card } from "../ui/Card";
 export function ProjectsSection() {
   const projects = [
     {
+      title: "F1 RaceView",
+      type: "Solo Project",
+      description: "Interactive 3D replay of 49+ Formula 1 races with a live timing tower, driver-follow cameras, and lap charts, running without a backend on race data that GitHub Actions updates automatically.",
+      color: "blue" as const,
+      pattern: "triangle" as const,
+      tags: ["React", "TypeScript", "Three.js", "Python", "GitHub Actions"],
+      repo: "https://github.com/faizjauzah/f1-raceview",
+      demo: "https://faizjauzah.github.io/f1-raceview/",
+    },
+    {
       title: "F1 Rulebook RAG",
       type: "Solo Project",
       description: "Retrieval-augmented generation over the six 2026 FIA F1 regulation PDFs: clause-aware chunking into 3,058 embeddings, fully local inference, and RAGAS scores of 0.91 context recall and 0.88 faithfulness.",
@@ -10,6 +20,16 @@ export function ProjectsSection() {
       pattern: "circle" as const,
       tags: ["RAG", "FastAPI", "ChromaDB", "RAGAS", "Docker"],
       repo: "https://github.com/faizjauzah/f1-rulebook-rag",
+    },
+    {
+      title: "PlaySense",
+      type: "Solo Project",
+      description: "Full-stack Steam playtime dashboard that builds the history Steam doesn't keep by comparing daily library snapshots, with trends, backlog, cost per hour, and Gemini-generated insight reports.",
+      color: "yellow" as const,
+      pattern: "square" as const,
+      tags: ["Next.js", "Spring Boot", "PostgreSQL", "Docker", "Gemini API"],
+      repo: "https://github.com/faizjauzah/playsense",
+      demo: "https://p01--playsense--w58jx2wsmcgt.code.run",
     },
     {
       title: "Retail Product Detection",

@@ -2,7 +2,7 @@ export function SkillsSection() {
   const categories = [
     {
       name: "Languages & Web Dev",
-      skills: ["Python", "Java", "Kotlin", "JavaScript", "PHP", "SQL", "HTML & CSS", "React", "Next.js", "Tailwind CSS"],
+      skills: ["Python", "Java", "Kotlin", "JavaScript", "TypeScript", "PHP", "SQL", "HTML & CSS", "React", "Next.js", "Tailwind CSS", "Three.js"],
       color: "bg-[#D02020]",
       textColor: "text-white"
     },
@@ -14,13 +14,13 @@ export function SkillsSection() {
     },
     {
       name: "Data & Backend",
-      skills: ["Pandas", "NumPy", "PySpark", "EDA", "Feature Engineering", "MariaDB", "Supabase", "FastAPI", "ChromaDB", "Docker"],
+      skills: ["Pandas", "NumPy", "PySpark", "EDA", "Feature Engineering", "MariaDB", "PostgreSQL", "Supabase", "FastAPI", "Spring Boot", "ChromaDB", "Docker"],
       color: "bg-[#F0C020]",
       textColor: "text-black"
     },
     {
       name: "Tools & Platforms",
-      skills: ["Git", "GitHub", "Android Studio", "Unity", "XAMPP", "Gradle"],
+      skills: ["Git", "GitHub", "GitHub Actions", "Android Studio", "Unity", "XAMPP", "Gradle"],
       color: "bg-[#D02020]",
       textColor: "text-white"
     }
