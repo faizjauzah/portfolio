@@ -37,6 +37,12 @@ Personal portfolio site: React 19 + Vite 8 + Tailwind v4, deployed to GitHub Pag
 - Omit `demo` when there is no hosted demo; the Live Demo button only renders when the field exists.
 - The featured grid is 2-up from `md`.
 
+## Skill board
+
+- `SkillsSection.tsx` holds `categories` (matching the CV's skill groups) and `projects`, whose `uses` lists drive the highlighting. `uses` is type-checked against the skills, so a typo fails the build.
+- When a featured project changes, update its `uses` here too, and list only skills the CV or repo backs up.
+- Keep the buttons and skills within one screen, or the highlighting happens out of view.
+
 ## Styling
 
 - Bauhaus design system: `#F0F0F0` background, `#121212` foreground, red `#D02020`, blue `#1040C0`, yellow `#F0C020`; uppercase Outfit type, heavy black borders, hard offset shadows (`bauhaus-shadow-*` or `shadow-[Npx_Npx_0_0_black]`), and square corners by default (pill shapes are explicit exceptions).

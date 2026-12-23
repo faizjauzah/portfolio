@@ -18,7 +18,7 @@ I'm Faiz. I build things across web, mobile, and machine learning — from semi-
 - **Experience accordion.** Three roles, one panel open at a time, built from the reusable `Accordion` primitive.
 - **Education.** Degree, honours, and English level.
 - **Featured projects.** Four large cards with a screenshot, description, tags, and links; every other project sits in a compact list behind a "Show more" button.
-- **Skills wall.** Four categories rendered as geometric chips — squares and pills in alternating colours.
+- **Skill board.** Every skill set as large type in four categories; picking a project floods the section with its colour and lights up the skills it used.
 - **Contact block.** Availability message, email, and social links, with smooth in-page scrolling that accounts for the sticky navbar.
 
 ## Tech stack
