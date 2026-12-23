@@ -15,7 +15,7 @@ I'm Faiz. I build things across web, mobile, and machine learning — from semi-
 ## What's inside
 
 - **Cursor-reactive 3D hero.** `public/hand.glb` is loaded with three.js, given a Bauhaus-red material, scaled and centred automatically, then rotated toward the pointer with `useFrame`.
-- **Experience accordion.** Three roles, one panel open at a time, built from the reusable `Accordion` primitive.
+- **Experience timeline.** Three roles as bars drawn to scale by month; picking one opens its details, with one dot per student for the teaching role.
 - **Education.** Degree, honours, and English level.
 - **Featured projects.** Four large cards with a screenshot, description, tags, and links; every other project sits in a compact list behind a "Show more" button.
 - **Skill board.** Every skill set as large type in four categories; picking a project floods the section with its colour and lights up the skills it used.
@@ -63,7 +63,7 @@ src/
   components/
     sections/           # Navbar, Hero, Experience, Education, Projects, Skills, Footer
     3d/                 # Hero canvas and HandModel loader
-    ui/                 # Card, Accordion, Button primitives
+    ui/                 # Card, Button primitives
   lib/                  # cn() class merger, scrollToSection()
 .github/workflows/
   deploy.yml            # build and publish to GitHub Pages
