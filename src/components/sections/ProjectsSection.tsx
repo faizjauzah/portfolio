@@ -1,6 +1,51 @@
+import { useState } from "react";
+import { Button } from "../ui/Button";
 import { Card } from "../ui/Card";
 
+function ProjectLinks({ demo, repo }: { demo?: string; repo?: string }) {
+  if (!demo && !repo) return null;
+  return (
+    <div className="flex flex-wrap gap-3">
+      {demo && (
+        <a
+          href={demo}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-block border-2 border-black bg-[#D02020] text-white px-4 py-2 text-sm font-black uppercase tracking-wider shadow-[3px_3px_0px_0px_black] transition-all hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none"
+        >
+          Live Demo ↗
+        </a>
+      )}
+      {repo && (
+        <a
+          href={repo}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-block border-2 border-black bg-white text-black px-4 py-2 text-sm font-black uppercase tracking-wider shadow-[3px_3px_0px_0px_black] transition-all hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none"
+        >
+          GitHub Repo ↗
+        </a>
+      )}
+    </div>
+  );
+}
+
+function ProjectTags({ tags }: { tags: string[] }) {
+  return (
+    <div className="flex flex-wrap gap-2">
+      {tags.map((tag) => (
+        <span key={tag} className="border-2 border-black px-3 py-1 text-xs font-bold uppercase tracking-wider bg-gray-100">
+          {tag}
+        </span>
+      ))}
+    </div>
+  );
+}
+
 export function ProjectsSection() {
+  const [showMore, setShowMore] = useState(false);
+
+  // The first four are featured as cards; the rest go in the compact list.
   const projects = [
     {
       title: "F1 RaceView",
@@ -9,6 +54,7 @@ export function ProjectsSection() {
       color: "blue" as const,
       pattern: "triangle" as const,
       tags: ["React", "TypeScript", "Three.js", "Python", "GitHub Actions"],
+      image: { file: "f1-raceview.webp", alt: "3D replay of the Abu Dhabi Grand Prix with driver labels spread around the track" },
       repo: "https://github.com/faizjauzah/f1-raceview",
       demo: "https://faizjauzah.github.io/f1-raceview/",
     },
@@ -19,6 +65,7 @@ export function ProjectsSection() {
       color: "red" as const,
       pattern: "circle" as const,
       tags: ["RAG", "FastAPI", "ChromaDB", "RAGAS", "Docker"],
+      image: { file: "f1-rulebook-rag.webp", alt: "Source card for an FIA article with the clauses used in the answer highlighted" },
       repo: "https://github.com/faizjauzah/f1-rulebook-rag",
     },
     {
@@ -28,6 +75,7 @@ export function ProjectsSection() {
       color: "yellow" as const,
       pattern: "square" as const,
       tags: ["Next.js", "Spring Boot", "PostgreSQL", "Docker", "Gemini API"],
+      image: { file: "playsense.webp", alt: "Bar chart of lifetime hours for the most-played Steam games" },
       repo: "https://github.com/faizjauzah/playsense",
       demo: "https://p01--playsense--w58jx2wsmcgt.code.run",
     },
@@ -38,6 +86,7 @@ export function ProjectsSection() {
       color: "red" as const,
       pattern: "circle" as const,
       tags: ["Computer Vision", "YOLOv12", "Semi-Supervised Learning"],
+      image: { file: "retail-detection.webp", alt: "Supermarket shelf with detected products outlined and labelled by class and confidence" },
       repo: "https://github.com/faizjauzah/optimal-ssl-split",
       demo: "https://demo-object-detection.streamlit.app",
     },
@@ -88,6 +137,8 @@ export function ProjectsSection() {
       repo: "https://github.com/faizjauzah/vancana-expo",
     },
   ];
+  const featured = projects.slice(0, 4);
+  const more = projects.slice(4);
 
   return (
     <section id="projects" className="bg-[#F0C020] py-16 md:py-24 px-4 md:px-8 border-b-4 border-black">
@@ -96,48 +147,51 @@ export function ProjectsSection() {
           <h2 className="font-black text-4xl md:text-6xl uppercase tracking-tighter">Projects</h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12 mt-8">
-          {projects.map((project, i) => (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 mt-8">
+          {featured.map((project, i) => (
             <Card key={i} decorationColor={project.color} decorationPattern={project.pattern} className={`h-full transition-transform duration-200 hover:-translate-y-1 ${i % 2 === 0 ? "transform rotate-1" : "transform -rotate-1"}`}>
               <p className="font-bold text-sm uppercase tracking-widest text-gray-500 mb-2">{project.type}</p>
               <h3 className="font-black text-2xl md:text-3xl uppercase tracking-tighter mb-4 leading-none">{project.title}</h3>
+              {project.image && (
+                <img
+                  src={`${import.meta.env.BASE_URL}projects/${project.image.file}`}
+                  alt={project.image.alt}
+                  width={960}
+                  height={540}
+                  loading="lazy"
+                  className="w-full h-auto mb-6 border-2 border-black"
+                />
+              )}
               <p className="font-medium text-lg mb-6 leading-relaxed">{project.description}</p>
 
-              {(project.demo || project.repo) && (
-                <div className="flex flex-wrap gap-3 mb-6">
-                  {project.demo && (
-                    <a
-                      href={project.demo}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-block border-2 border-black bg-[#D02020] text-white px-4 py-2 text-sm font-black uppercase tracking-wider shadow-[3px_3px_0px_0px_black] transition-all hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none"
-                    >
-                      Live Demo ↗
-                    </a>
-                  )}
-                  {project.repo && (
-                    <a
-                      href={project.repo}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-block border-2 border-black bg-white text-black px-4 py-2 text-sm font-black uppercase tracking-wider shadow-[3px_3px_0px_0px_black] transition-all hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none"
-                    >
-                      GitHub Repo ↗
-                    </a>
-                  )}
-                </div>
-              )}
-
-              <div className="flex flex-wrap gap-2 mt-auto">
-                {project.tags.map((tag) => (
-                  <span key={tag} className="border-2 border-black px-3 py-1 text-xs font-bold uppercase tracking-wider bg-gray-100">
-                    {tag}
-                  </span>
-                ))}
+              <div className="space-y-6">
+                <ProjectLinks demo={project.demo} repo={project.repo} />
+                <ProjectTags tags={project.tags} />
               </div>
             </Card>
           ))}
         </div>
+
+        <div className="mt-12 md:mt-16 text-center">
+          <Button variant="outline" size="lg" aria-expanded={showMore} onClick={() => setShowMore(!showMore)} className="hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none">
+            {showMore ? "Show fewer projects" : `Show ${more.length} more projects`}
+          </Button>
+        </div>
+
+        {showMore && (
+          <ul className="mt-8 bg-white border-4 border-black shadow-[8px_8px_0px_0px_black] divide-y-4 divide-black">
+            {more.map((project) => (
+              <li key={project.title} className="p-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+                <div>
+                  <p className="font-bold text-xs uppercase tracking-widest text-gray-500 mb-1">{project.type}</p>
+                  <h3 className="font-black text-xl md:text-2xl uppercase tracking-tighter leading-none mb-3">{project.title}</h3>
+                  <ProjectTags tags={project.tags} />
+                </div>
+                <ProjectLinks demo={project.demo} repo={project.repo} />
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
     </section>
   );

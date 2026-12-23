@@ -16,7 +16,7 @@ I'm Faiz. I build things across web, mobile, and machine learning — from semi-
 
 - **Cursor-reactive 3D hero.** `public/hand.glb` is loaded with three.js, given a Bauhaus-red material, scaled and centred automatically, then rotated toward the pointer with `useFrame`.
 - **Experience accordion.** Three roles, one panel open at a time, built from the reusable `Accordion` primitive.
-- **Project grid.** Work with a type eyebrow, description, tags, and live-demo or GitHub links where they exist.
+- **Featured projects.** Four large cards with a screenshot, description, tags, and links; every other project sits in a compact list behind a "Show more" button.
 - **Skills wall.** Four categories rendered as geometric chips — squares and pills in alternating colours.
 - **Contact block.** Availability message, email, and social links, with smooth in-page scrolling that accounts for the sticky navbar.
 
@@ -52,6 +52,7 @@ There is no test runner or formatter configured.
 public/
   hand.glb              # 3D model loaded by the hero
   j-logo.svg            # favicon / brand mark
+  projects/             # project card screenshots
   MuhammadFaizJauzah_Resume.pdf  # CV linked from the hero
   preview.png           # README screenshot and social link preview
 src/

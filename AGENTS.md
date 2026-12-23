@@ -27,14 +27,15 @@ Personal portfolio site: React 19 + Vite 8 + Tailwind v4, deployed to GitHub Pag
 
 ## Project cards
 
-- Every project lives in the `projects` array in `src/components/sections/ProjectsSection.tsx` as one object: `title`, `type`, `description`, `color`, `pattern`, `tags`, plus optional `repo` / `demo`.
+- Every project lives in the `projects` array in `src/components/sections/ProjectsSection.tsx` as one object: `title`, `type`, `description`, `color`, `pattern`, `tags`, plus optional `image` / `repo` / `demo`.
 - `type` is the eyebrow line and uses one of `Solo Project`, `Team Project · Project Leader`, `Undergraduate Thesis · Solo Project`.
 - `color` is `red` | `blue` | `yellow`; `pattern` is `circle` | `square` | `triangle`.
-- Order is strongest-first, not chronological; the newest flagship work goes at the top.
+- Order is strongest-first, not chronological. The first four are featured as large cards (keep them the same four as the CV); the rest appear only in the "Show more projects" list as title, type, tags and links.
 - `description` is one sentence carrying at most two concrete numbers.
 - `tags` are short and actually true of the repo (3–5 of them).
+- `image` is a 960×540 WebP in `public/projects/` plus alt text; crop tight, since it shows at ~540px on desktop and ~270px on phones. Every featured project needs one.
 - Omit `demo` when there is no hosted demo; the Live Demo button only renders when the field exists.
-- The grid is 3-up on desktop and the last row does not need to be full.
+- The featured grid is 2-up from `md`.
 
 ## Styling
 
