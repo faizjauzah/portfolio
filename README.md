@@ -10,7 +10,7 @@ A single-page, Bauhaus-inspired portfolio for **Faiz Jauzah**: web, mobile, and 
 
 I'm Faiz. I build things across web, mobile, and machine learning — from semi-supervised computer-vision pipelines to full-stack apps. This repository is both my portfolio and its source: one page, no CMS, and no router.
 
-**Currently:** open to internship or full-time roles in AI/ML engineering, data science, computer vision, web or mobile development, and software engineering.
+**Currently:** open to internship or full-time roles in AI/ML engineering, data engineering, data science, computer vision, web or mobile development, and software engineering.
 
 ## What's inside
 

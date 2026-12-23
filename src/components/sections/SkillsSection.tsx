@@ -1,26 +1,26 @@
 export function SkillsSection() {
   const categories = [
     {
-      name: "Languages & Web Dev",
-      skills: ["Python", "Java", "Kotlin", "JavaScript", "TypeScript", "PHP", "SQL", "HTML & CSS", "React", "Next.js", "Tailwind CSS", "Three.js"],
+      name: "Programming",
+      skills: ["Python", "SQL", "Java", "JavaScript", "TypeScript", "PHP", "HTML", "CSS", "Kotlin"],
       color: "bg-[#D02020]",
       textColor: "text-white"
     },
     {
-      name: "Machine Learning & CV",
-      skills: ["Scikit-learn", "PyTorch", "YOLOv12", "Semi-Supervised Learning", "Object Detection", "Pseudo-Labeling", "NLTK", "RAG", "RAGAS"],
+      name: "Machine Learning & AI",
+      skills: ["PyTorch", "Scikit-learn", "YOLOv12", "OpenCV", "Semi-Supervised Learning", "Computer Vision", "NLP", "NLTK", "RAG", "LLM Evaluation (RAGAS)", "Semantic Search"],
       color: "bg-[#1040C0]",
       textColor: "text-white"
     },
     {
       name: "Data & Backend",
-      skills: ["Pandas", "NumPy", "PySpark", "EDA", "Feature Engineering", "MariaDB", "PostgreSQL", "Supabase", "FastAPI", "Spring Boot", "ChromaDB", "Docker"],
+      skills: ["Pandas", "NumPy", "PySpark", "FastAPI", "ChromaDB", "MySQL", "PostgreSQL", "REST APIs", "phpMyAdmin", "Spring Boot"],
       color: "bg-[#F0C020]",
       textColor: "text-black"
     },
     {
-      name: "Tools & Platforms",
-      skills: ["Git", "GitHub", "GitHub Actions", "Android Studio", "Unity", "XAMPP", "Gradle"],
+      name: "Tools & Deployment",
+      skills: ["Docker", "Git", "GitHub Actions", "Linux", "Streamlit", "React", "Next.js", "Vite.js", "Tailwind", "Three.js", "Android Studio"],
       color: "bg-[#D02020]",
       textColor: "text-white"
     }

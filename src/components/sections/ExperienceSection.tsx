@@ -7,10 +7,11 @@ export function ExperienceSection() {
       content: (
         <div className="space-y-4">
           <p className="font-bold text-[#D02020] uppercase tracking-wider text-sm md:text-base">Pengadilan Tinggi Agama Gorontalo | Oct 2025 - Nov 2025</p>
-          <p>Developed a web-based guest management system to digitize visitor registration and administrative processes for the institution.</p>
+          <p>Built a web-based guest management system (HTML, CSS, PHP, MySQL) that digitized visitor registration, replacing manual administrative processes.</p>
           <p>
-            Designed database structures and implemented <strong>CRUD operations</strong> for recording guest information, visit purposes, appointment schedules, and meeting methods.
+            Designed the database and implemented <strong>CRUD features</strong> to record visitor details, visit purposes, appointment schedules, meeting methods, and supporting documents.
           </p>
+          <p>Delivered the system based on the client's administrative requirements and adapted the implementation to the institution's workflow.</p>
         </div>
       ),
     },
@@ -18,10 +19,18 @@ export function ExperienceSection() {
       title: "Laboratory Teaching Assistant",
       content: (
         <div className="space-y-4">
-          <p className="font-bold text-[#1040C0] uppercase tracking-wider text-sm md:text-base">Universitas Islam Indonesia | Sep 2023 - Jul 2025</p>
-          <p>Supported five courses across six semesters: Fundamental App Development, Information Systems Development, Web-Based App Development, Algorithms & Data Structures, and Programming Logic.</p>
+          <p className="font-bold text-[#1040C0] uppercase tracking-wider text-sm md:text-base">Laboratorium Terpadu Informatika UII | Sep 2023 - Jul 2025</p>
           <p>
-            Guided <strong>140+ students</strong> across multiple classes in debugging, object-oriented programming, and UI design with SceneBuilder, while supervising practical exams to ensure academic integrity.
+            Guided <strong>35 students</strong> in Scrum/Agile Development and supervised 3 project teams through sprints, providing early feedback and reporting progress to the lecturer.
+          </p>
+          <p>
+            Helped <strong>70+ students</strong> (2 classes) debug, test, and structure Java applications using OOP.
+          </p>
+          <p>
+            Guided <strong>74+ students</strong> (2 classes) through web application development in hands-on labs.
+          </p>
+          <p>
+            Assessed assignments for <strong>75+ students</strong> across 2 classes (Algorithms & Data Structures) and <strong>40 students</strong> (Programming Logic), giving feedback on algorithm design and logic.
           </p>
         </div>
       ),
@@ -30,8 +39,10 @@ export function ExperienceSection() {
       title: "Scientific Division Staff",
       content: (
         <div className="space-y-4">
-          <p className="font-bold text-[#121212] uppercase tracking-wider text-sm md:text-base">HMIF | Sep 2024 - Jan 2025</p>
-          <p>Organized and oversaw the planning, coordination, and execution of webinars to enhance student knowledge in Informatics, collaborating with external speakers and internal teams.</p>
+          <p className="font-bold text-[#121212] uppercase tracking-wider text-sm md:text-base">HMIF UII | Sep 2024 - Jan 2025</p>
+          <p>
+            Managed the planning and execution of a soft skills development webinar program as the person in charge, collaborating with one team member to coordinate event preparation and delivery for <strong>25+ online participants</strong>.
+          </p>
         </div>
       ),
     },

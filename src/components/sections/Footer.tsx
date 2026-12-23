@@ -8,7 +8,7 @@ export function Footer() {
         <div className="bg-[#F0C020] text-black border-4 border-white p-8 md:p-12 mb-16 transform rotate-1 max-w-3xl w-full">
           <h2 className="font-black text-3xl md:text-5xl uppercase tracking-tighter leading-tight mb-4">Actively Seeking Opportunities</h2>
           <p className="font-bold text-lg md:text-xl max-w-xl mx-auto">
-            I am currently looking for an internship or full-time role in AI/ML Engineering, Data Science, Computer Vision, Web Development, Mobile Development, or Software Engineering.
+            Informatics graduate (Cum Laude, GPA 3.79/4.00) focused on AI and Data Engineering. I am currently looking for an internship or full-time role in AI/ML Engineering, Data Engineering, Data Science, Computer Vision, Web Development, Mobile Development, or Software Engineering.
           </p>
         </div>
 

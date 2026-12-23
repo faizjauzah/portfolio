@@ -5,7 +5,7 @@ export function ProjectsSection() {
     {
       title: "F1 RaceView",
       type: "Solo Project",
-      description: "Interactive 3D replay of 49+ Formula 1 races with a live timing tower, driver-follow cameras, and lap charts, running without a backend on race data that GitHub Actions updates automatically.",
+      description: "Frame-interpolated 3D replay engine covering 20 Formula 1 drivers across 4,400+ frames, fed by a Python/NumPy pipeline over OpenF1 and FastF1 and served as validated per-race JSON on GitHub Pages.",
       color: "blue" as const,
       pattern: "triangle" as const,
       tags: ["React", "TypeScript", "Three.js", "Python", "GitHub Actions"],
@@ -15,7 +15,7 @@ export function ProjectsSection() {
     {
       title: "F1 Rulebook RAG",
       type: "Solo Project",
-      description: "Retrieval-augmented generation over the six 2026 FIA F1 regulation PDFs: clause-aware chunking into 3,058 embeddings, fully local inference, and RAGAS scores of 0.91 context recall and 0.88 faithfulness.",
+      description: "Fully local RAG system over six FIA Formula 1 regulation PDFs, with clause-aware ingestion and answers cited to the exact source clauses, scoring 0.91 context recall and 0.88 faithfulness on RAGAS.",
       color: "red" as const,
       pattern: "circle" as const,
       tags: ["RAG", "FastAPI", "ChromaDB", "RAGAS", "Docker"],
@@ -24,7 +24,7 @@ export function ProjectsSection() {
     {
       title: "PlaySense",
       type: "Solo Project",
-      description: "Full-stack Steam playtime dashboard that builds the history Steam doesn't keep by comparing daily library snapshots, with trends, backlog, cost per hour, and Gemini-generated insight reports.",
+      description: "Full-stack dashboard that turns a public Steam ID into a 30-day playtime total, trend line, genre split, backlog, and cost per hour, using scheduled snapshots to build the history Steam's API doesn't expose, plus Gemini-generated insight reports.",
       color: "yellow" as const,
       pattern: "square" as const,
       tags: ["Next.js", "Spring Boot", "PostgreSQL", "Docker", "Gemini API"],
@@ -32,7 +32,7 @@ export function ProjectsSection() {
       demo: "https://p01--playsense--w58jx2wsmcgt.code.run",
     },
     {
-      title: "Retail Product Detection",
+      title: "YOLOv12 Retail Product Detection",
       type: "Undergraduate Thesis · Solo Project",
       description: "Semi-supervised learning pipeline using YOLOv12-Nano with pseudo-labeling and Noisy Student Training, reaching 97% of the fully supervised baseline (0.861 mAP@50) with only half the images labeled.",
       color: "red" as const,
