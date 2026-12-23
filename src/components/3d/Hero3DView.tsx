@@ -1,10 +1,9 @@
-import { Suspense, useEffect, useRef, useState } from 'react'
+import { Suspense, useEffect, useRef, useState, type ComponentProps } from 'react'
 import { Canvas } from '@react-three/fiber'
+import { reducedMotion } from '../../lib/motion'
 import { HandModel } from './HandModel'
 
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-
-export function Hero3DView() {
+export function Hero3DView(props: ComponentProps<typeof HandModel>) {
   const ref = useRef<HTMLDivElement>(null)
   const [visible, setVisible] = useState(true)
 
@@ -15,7 +14,7 @@ export function Hero3DView() {
   }, [])
 
   return (
-    <div ref={ref} className="absolute inset-0 w-full h-full z-0 pointer-events-none md:pointer-events-auto">
+    <div ref={ref} className="absolute inset-0 w-full h-full z-10 pointer-events-none">
       <Canvas 
         camera={{ position: [0, 0, 8], fov: 45 }}
         className="w-full h-full"
@@ -28,7 +27,7 @@ export function Hero3DView() {
         <directionalLight position={[-10, -10, -5]} intensity={0.5} />
         
         <Suspense fallback={null}>
-          <HandModel />
+          <HandModel {...props} />
         </Suspense>
       </Canvas>
     </div>

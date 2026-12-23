@@ -1,5 +1,8 @@
-import { Component, lazy, Suspense, type ReactNode } from "react";
+import { Component, lazy, Suspense, useCallback, useEffect, useRef, type MouseEvent, type PointerEvent, type ReactNode } from "react";
+import type { HandTarget } from "../3d/HandModel";
 import { Button } from "../ui/Button";
+import { springLetters } from "../../lib/letters";
+import { reducedMotion } from "../../lib/motion";
 import { scrollToSection } from "../../lib/scroll";
 
 // three.js is large, so it loads after the text.
@@ -16,59 +19,120 @@ class HideOnError extends Component<{ children: ReactNode }> {
   }
 }
 
+// When the fingertip lands, in ms after the poke starts (see the timeline in HandModel).
+const HIT_DELAY = 180;
+// The opening poke runs slower, so nobody misses it.
+const INTRO_PACE = 2.5;
+
 export function HeroSection() {
-  const navCards = [
-    { title: "Experience", color: "bg-[#D02020]", id: "experience", text: "text-white" },
-    { title: "Projects", color: "bg-[#1040C0]", id: "projects", text: "text-white" },
-    { title: "Skills", color: "bg-[#F0C020]", id: "skills" },
-  ];
+  const sectionRef = useRef<HTMLElement>(null);
+  const nameRef = useRef<HTMLSpanElement>(null);
+  const letters = useRef<ReturnType<typeof springLetters>>(null);
+  const target = useRef<HandTarget>({ x: 0, y: 0, poke: { x: 0, y: 0, at: -Infinity, pace: 1 } });
+
+  useEffect(() => {
+    letters.current = springLetters([...nameRef.current!.querySelectorAll<HTMLElement>("[data-letter]")]);
+  }, []);
+
+  // Viewport pixels to the hand's -1..1 coordinates.
+  const toHero = useCallback((x: number, y: number) => {
+    const box = sectionRef.current!.getBoundingClientRect();
+    return { x: ((x - box.left) / box.width) * 2 - 1, y: 1 - ((y - box.top) / box.height) * 2 };
+  }, []);
+
+  const poke = useCallback((x: number, y: number, pace = 1) => {
+    target.current.poke = { ...toHero(x, y), at: performance.now(), pace };
+    setTimeout(() => letters.current?.knock({ x, y }), HIT_DELAY * pace);
+  }, [toHero]);
+
+  // With no cursor around, the finger parts the U and Z, hinting that the letters can be poked.
+  const rest = useCallback(() => {
+    const word = nameRef.current!.lastElementChild!;
+    const [j, , , z] = word.querySelectorAll<HTMLElement>("[data-letter]");
+    const box = word.getBoundingClientRect();
+    // offsetLeft ignores the springs' transforms, so this is the gap between the letters at rest
+    const point = { x: box.left + z.offsetLeft - j.offsetLeft, y: box.top + box.height * 0.8 };
+    Object.assign(target.current, toHero(point.x, point.y));
+    if (!reducedMotion) letters.current?.shove(point);
+    return point;
+  }, [toHero]);
+
+  useEffect(() => {
+    window.addEventListener("resize", rest);
+    return () => window.removeEventListener("resize", rest);
+  }, [rest]);
+
+  // Opening move: once the hand has loaded, it pokes the name.
+  const handleHandReady = useCallback(() => {
+    rest();
+    if (reducedMotion) return;
+    setTimeout(() => {
+      const { x, y } = rest();
+      poke(x, y, INTRO_PACE);
+    }, 700);
+  }, [poke, rest]);
+
+  // Touch only pokes; following a finger that is scrolling the page would look random.
+  const handlePointerMove = (e: PointerEvent) => {
+    if (reducedMotion || e.pointerType !== "mouse") return;
+    Object.assign(target.current, toHero(e.clientX, e.clientY));
+    letters.current?.shove({ x: e.clientX, y: e.clientY });
+  };
+
+  const handleClick = (e: MouseEvent) => {
+    if (reducedMotion || (e.target as Element).closest("a, button")) return;
+    poke(e.clientX, e.clientY);
+  };
 
   return (
-    <section className="relative isolate min-h-[calc(100vh-5rem)] flex flex-col items-center justify-center overflow-hidden border-b-4 border-black bg-[#F0F0F0]">
+    <section
+      ref={sectionRef}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={rest}
+      onClick={handleClick}
+      className="relative isolate min-h-[calc(100svh-5rem)] flex flex-col overflow-hidden border-b-4 border-black bg-[#F0F0F0] select-none motion-safe:cursor-crosshair"
+    >
       <HideOnError>
         <Suspense fallback={null}>
-          <Hero3DView />
+          <Hero3DView target={target} onReady={handleHandReady} />
         </Suspense>
       </HideOnError>
 
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 py-12 md:py-24 flex flex-col items-center pointer-events-none">
-        <div className="text-center mb-16 md:mb-20">
-          <h1 className="font-black uppercase leading-[0.85] text-[#121212] text-outline-white">
-            <span className="block text-4xl md:text-6xl lg:text-8xl tracking-tighter mb-2 md:mb-4">Hi, I'm</span>
-            <span className="block text-6xl md:text-8xl lg:text-[10rem] tracking-normal">Faiz Jauzah</span>
-          </h1>
-          <p className="mt-8 md:mt-12 font-bold text-2xl md:text-4xl bg-[#F0C020] border-4 border-black shadow-[6px_6px_0px_0px_black] inline-block px-6 py-3 md:px-8 md:py-4 uppercase pointer-events-auto transform -rotate-2">
+      <div className="relative flex-1 w-full max-w-7xl mx-auto px-4 md:px-8 py-10 flex flex-col justify-between gap-60 md:gap-44">
+        <h1 className="text-center font-black uppercase leading-[0.85] text-[#121212]">
+          <span className="sr-only">Hi, I'm Faiz Jauzah</span>
+          <span aria-hidden="true">
+            <span className="block text-4xl md:text-6xl lg:text-7xl tracking-tighter mb-2 md:mb-4">Hi, I'm</span>
+            <span ref={nameRef} className="block text-[min(4.5rem,18vw)] md:text-8xl lg:text-[8.5rem] xl:text-[10.5rem]">
+              {["Faiz", "Jauzah"].map((word) => (
+                <span key={word} className="inline-block whitespace-nowrap mx-[0.12em]">
+                  {[...word].map((letter, i) => (
+                    <span key={i} data-letter className="inline-block">
+                      {letter}
+                    </span>
+                  ))}
+                </span>
+              ))}
+            </span>
+          </span>
+        </h1>
+
+        <div className="relative z-20 flex flex-col md:flex-row items-center md:items-end justify-between gap-8">
+          <p className="max-w-md font-bold text-2xl md:text-3xl text-center md:text-left bg-[#F0C020] border-4 border-black shadow-[6px_6px_0px_0px_black] px-6 py-3 md:py-4 uppercase -rotate-2">
             I build ML systems and the apps around them
           </p>
-          <div className="mt-8 md:mt-10 flex flex-wrap justify-center gap-4 md:gap-6">
+          <div className="flex flex-wrap justify-center gap-4 md:gap-6">
             <a
               href={`${import.meta.env.BASE_URL}MuhammadFaizJauzah_Resume.pdf`}
               download
-              className="pointer-events-auto inline-flex items-center justify-center h-14 px-8 text-lg md:text-xl font-bold uppercase tracking-wider border-2 border-black bg-[#1040C0] text-white shadow-[4px_4px_0px_0px_black] transition-all hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none"
+              className="inline-flex items-center justify-center h-14 px-8 text-lg md:text-xl font-bold uppercase tracking-wider border-2 border-black bg-[#1040C0] text-white shadow-[4px_4px_0px_0px_black] transition-all hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none"
             >
               Download CV
             </a>
-            <Button variant="outline" size="lg" className="pointer-events-auto hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none" onClick={() => scrollToSection("contact")}>
+            <Button variant="outline" size="lg" className="hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none" onClick={() => scrollToSection("contact")}>
               Contact me
             </Button>
           </div>
-        </div>
-
-        <div className="w-full grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-12 mt-auto pointer-events-auto flex-wrap">
-          {navCards.map((card, i) => (
-            <a
-              key={card.title}
-              href={`#${card.id}`}
-              onClick={(e) => {
-                e.preventDefault();
-                scrollToSection(card.id);
-              }}
-              className={`block border-4 border-black shadow-[6px_6px_0px_0px_black] p-6 hover:-translate-y-2 transition-transform ${card.color} ${card.text || "text-black"}`}
-              style={{ transform: `rotate(${i === 1 ? "1deg" : i === 0 ? "-2deg" : "2deg"})` }}
-            >
-              <h2 className="font-black text-3xl md:text-4xl uppercase tracking-tighter text-center">{card.title}</h2>
-            </a>
-          ))}
         </div>
       </div>
 

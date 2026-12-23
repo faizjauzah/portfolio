@@ -35,24 +35,3 @@
   background-size: 20px 20px;
   opacity: 0.05;
 }
-
-.text-outline-white {
-  text-shadow: 
-    -4px -4px 0 #fff,  0   -4px 0 #fff,  4px -4px 0 #fff,
-    -4px  0   0 #fff,                    4px  0   0 #fff,
-    -4px  4px 0 #fff,  0    4px 0 #fff,  4px  4px 0 #fff;
-}
-@media (min-width: 768px) {
-  .text-outline-white {
-    text-shadow: 
-      -8px -8px 0 #fff,  0   -8px 0 #fff,  8px -8px 0 #fff,
-      -8px  0   0 #fff,                    8px  0   0 #fff,
-      -8px  8px 0 #fff,  0    8px 0 #fff,  8px  8px 0 #fff,
-      -8px -4px 0 #fff,  8px -4px 0 #fff,
-      -8px  4px 0 #fff,  8px  4px 0 #fff,
-      -4px -8px 0 #fff,  4px -8px 0 #fff,
-      -4px  8px 0 #fff,  4px  8px 0 #fff,
-      -6px -6px 0 #fff,  6px -6px 0 #fff,
-      -6px  6px 0 #fff,  6px  6px 0 #fff;
-  }
-}
