@@ -21,7 +21,7 @@ export function ExperienceSection() {
           <p className="font-bold text-[#1040C0] uppercase tracking-wider text-sm md:text-base">Universitas Islam Indonesia | Sep 2023 - Jul 2025</p>
           <p>Supported five courses across six semesters: Fundamental App Development, Information Systems Development, Web-Based App Development, Algorithms & Data Structures, and Programming Logic.</p>
           <p>
-            Guided over <strong>140+ students</strong> across multiple classes in debugging, object-oriented programming, and UI design with SceneBuilder, while supervising practical exams to ensure academic integrity.
+            Guided <strong>140+ students</strong> across multiple classes in debugging, object-oriented programming, and UI design with SceneBuilder, while supervising practical exams to ensure academic integrity.
           </p>
         </div>
       ),
@@ -30,7 +30,7 @@ export function ExperienceSection() {
       title: "Scientific Division Staff",
       content: (
         <div className="space-y-4">
-          <p className="font-bold text-[#F0C020] uppercase tracking-wider text-sm md:text-base">HMIF | Sep 2024 - Jan 2025</p>
+          <p className="font-bold text-[#121212] uppercase tracking-wider text-sm md:text-base">HMIF | Sep 2024 - Jan 2025</p>
           <p>Organized and oversaw the planning, coordination, and execution of webinars to enhance student knowledge in Informatics, collaborating with external speakers and internal teams.</p>
         </div>
       ),

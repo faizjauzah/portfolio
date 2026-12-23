@@ -33,7 +33,7 @@ export function Navbar() {
 
         {/* Mobile Menu Button  */}
         <div className="md:hidden">
-          <button onClick={() => setIsOpen(!isOpen)} className="p-2 border-2 border-black bg-white shadow-[2px_2px_0px_0px_black] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none font-bold uppercase text-sm w-20">
+          <button aria-expanded={isOpen} onClick={() => setIsOpen(!isOpen)} className="p-2 border-2 border-black bg-white shadow-[2px_2px_0px_0px_black] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none font-bold uppercase text-sm w-20">
             {isOpen ? "Close" : "Menu"}
           </button>
         </div>

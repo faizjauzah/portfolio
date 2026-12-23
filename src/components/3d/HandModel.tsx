@@ -2,13 +2,11 @@ import { useRef, useMemo } from "react";
 import { useFrame } from "@react-three/fiber";
 import { useLoader } from "@react-three/fiber";
 import * as THREE from "three";
-import { OBJLoader } from "three/examples/jsm/loaders/OBJLoader.js";
+import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 
 export function HandModel() {
   const ref = useRef<THREE.Group>(null);
-  const objPath = `${import.meta.env.BASE_URL}hand.obj`;
-
-  const obj = useLoader(OBJLoader, objPath);
+  const { scene: obj } = useLoader(GLTFLoader, `${import.meta.env.BASE_URL}hand.glb`);
 
   // Robustly handle any 3D model regardless of its original coordinates or scale
   const clonedObj = useMemo(() => {

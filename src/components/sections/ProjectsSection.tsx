@@ -34,7 +34,7 @@ export function ProjectsSection() {
     {
       title: "Retail Product Detection",
       type: "Undergraduate Thesis · Solo Project",
-      description: "Semi-supervised learning pipeline using YOLOv12-Nano with pseudo-labeling and Noisy Student Training, lifting labeling efficiency by 50% and reaching 95% mAP across 408 retail images.",
+      description: "Semi-supervised learning pipeline using YOLOv12-Nano with pseudo-labeling and Noisy Student Training, reaching 97% of the fully supervised baseline (0.861 mAP@50) with only half the images labeled.",
       color: "red" as const,
       pattern: "circle" as const,
       tags: ["Computer Vision", "YOLOv12", "Semi-Supervised Learning"],

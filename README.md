@@ -4,7 +4,7 @@ A single-page, Bauhaus-inspired portfolio for **Faiz Jauzah**: web, mobile, and 
 
 **[Live site](https://faizjauzah.github.io/portfolio/)** · [![Deploy to GitHub Pages](https://github.com/faizjauzah/portfolio/actions/workflows/deploy.yml/badge.svg)](https://github.com/faizjauzah/portfolio/actions/workflows/deploy.yml)
 
-![Portfolio homepage with a large outlined "Faiz Jauzah" heading, a red 3D hand behind it, and red, blue, and yellow navigation cards](docs/preview.png)
+![Portfolio homepage with a large outlined "Faiz Jauzah" heading, a red 3D hand behind it, and red, blue, and yellow navigation cards](public/preview.png)
 
 ## About this project
 
@@ -14,7 +14,7 @@ I'm Faiz. I build things across web, mobile, and machine learning — from semi-
 
 ## What's inside
 
-- **Cursor-reactive 3D hero.** `public/hand.obj` is loaded with three.js, given a Bauhaus-red material, scaled and centred automatically, then rotated toward the pointer with `useFrame`.
+- **Cursor-reactive 3D hero.** `public/hand.glb` is loaded with three.js, given a Bauhaus-red material, scaled and centred automatically, then rotated toward the pointer with `useFrame`.
 - **Experience accordion.** Three roles, one panel open at a time, built from the reusable `Accordion` primitive.
 - **Project grid.** Work with a type eyebrow, description, tags, and live-demo or GitHub links where they exist.
 - **Skills wall.** Four categories rendered as geometric chips — squares and pills in alternating colours.
@@ -50,8 +50,10 @@ There is no test runner or formatter configured.
 
 ```text
 public/
-  hand.obj              # 3D model loaded by the hero
+  hand.glb              # 3D model loaded by the hero
   j-logo.svg            # favicon / brand mark
+  MuhammadFaizJauzah_Resume.pdf  # CV linked from the hero
+  preview.png           # README screenshot and social link preview
 src/
   main.tsx              # entry point
   App.tsx               # stacks the six sections; no router
@@ -61,8 +63,6 @@ src/
     3d/                 # Hero canvas and HandModel loader
     ui/                 # Card, Accordion, Button primitives
   lib/                  # cn() class merger, scrollToSection()
-docs/
-  preview.png           # README screenshot
 .github/workflows/
   deploy.yml            # build and publish to GitHub Pages
 ```

@@ -8,7 +8,7 @@ export interface AccordionProps {
 }
 
 export function Accordion({ items, className }: AccordionProps) {
-  const [openIndex, setOpenIndex] = React.useState<number | null>(null);
+  const [openIndex, setOpenIndex] = React.useState<number | null>(0);
 
   const toggle = (index: number) => {
     setOpenIndex(openIndex === index ? null : index);
@@ -24,6 +24,7 @@ export function Accordion({ items, className }: AccordionProps) {
             className="border-4 border-black shadow-[4px_4px_0px_0px_black] bg-white transition-colors"
           >
             <button
+              aria-expanded={isOpen}
               onClick={() => toggle(i)}
               className={cn(
                 "w-full flex justify-between items-center p-4 md:p-6 text-left font-bold text-xl md:text-2xl uppercase tracking-wider transition-colors",
