@@ -63,7 +63,7 @@ src/
   index.css             # Tailwind import, theme tokens, Bauhaus utilities
   components/
     sections/           # Navbar, Hero, Play, Experience, Education, Projects, Skills, Footer
-    3d/                 # Hero canvas and HandModel loader
+    3d/                 # Shared canvas, HandModel loader, and the cat
     ui/                 # Card, Button primitives
   lib/                  # cn(), scrollToSection(), hero letter springs, sketch model and physics
 scripts/

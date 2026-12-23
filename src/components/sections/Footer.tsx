@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
+import { CatEgg } from "../3d/CatEgg";
 import { Button } from "../ui/Button";
 import { cn } from "../../lib/utils";
 
@@ -62,7 +63,7 @@ export function Footer() {
   };
 
   return (
-    <footer id="contact" className="bg-[#121212] text-white pt-16 md:pt-24 pb-8 px-4 md:px-8 border-t-8 border-[#D02020]">
+    <footer id="contact" className="bg-[#121212] text-white pt-16 md:pt-24 px-4 md:px-8 border-t-8 border-[#D02020]">
       <div className="max-w-7xl mx-auto">
         <div className="grid xl:grid-cols-2 gap-12 xl:gap-16 items-center mb-16 md:mb-20">
           <div>
@@ -134,6 +135,7 @@ export function Footer() {
 
         <p className="mt-8 text-center font-bold uppercase tracking-widest text-sm text-gray-400">© {new Date().getFullYear()} Muhammad Faiz Jauzah. Form Follows Function.</p>
       </div>
+      <CatEgg />
     </footer>
   );
 }
