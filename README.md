@@ -4,7 +4,7 @@ A single-page, Bauhaus-inspired portfolio for **Faiz Jauzah**: web, mobile, and 
 
 **[Live site](https://faizjauzah.github.io/portfolio/)** · [![Deploy to GitHub Pages](https://github.com/faizjauzah/portfolio/actions/workflows/deploy.yml/badge.svg)](https://github.com/faizjauzah/portfolio/actions/workflows/deploy.yml)
 
-![Portfolio homepage with a large outlined "Faiz Jauzah" heading, a red 3D hand behind it, and red, blue, and yellow navigation cards](public/preview.png)
+![Portfolio homepage with a large "Faiz Jauzah" heading, a red 3D pointing hand below it, and a yellow tagline](public/preview.png)
 
 ## About this project
 
@@ -14,7 +14,8 @@ I'm Faiz. I build things across web, mobile, and machine learning — from semi-
 
 ## What's inside
 
-- **Cursor-reactive 3D hero.** `public/hand.glb` is loaded with three.js, given a Bauhaus-red material, scaled and centred automatically, then rotated toward the pointer with `useFrame`.
+- **Playable 3D hero.** A red hand (`public/hand.glb`, three.js) points at the cursor and jabs wherever you click or tap, knocking the letters of the name loose on small hand-written springs.
+- **Draw-a-shape game.** Sketch a circle, square or triangle and a small neural network guesses it in the browser, then the shape drops onto the board to be thrown around. The network is trained by `scripts/train-sketch.ts` on Google's [Quick, Draw! dataset](https://github.com/googlecreativelab/quickdraw-dataset) (CC BY 4.0).
 - **Experience timeline.** Three roles as bars drawn to scale by month; picking one opens its details, with one dot per student for the teaching role.
 - **Education.** Degree, honours, and English level.
 - **Featured projects.** Four large cards with a screenshot, description, tags, and links; every other project sits in a compact list behind a "Show more" button.
@@ -58,13 +59,15 @@ public/
   preview.png           # README screenshot and social link preview
 src/
   main.tsx              # entry point
-  App.tsx               # stacks the seven sections; no router
+  App.tsx               # stacks the eight sections; no router
   index.css             # Tailwind import, theme tokens, Bauhaus utilities
   components/
-    sections/           # Navbar, Hero, Experience, Education, Projects, Skills, Footer
+    sections/           # Navbar, Hero, Play, Experience, Education, Projects, Skills, Footer
     3d/                 # Hero canvas and HandModel loader
     ui/                 # Card, Button primitives
-  lib/                  # cn() class merger, scrollToSection()
+  lib/                  # cn(), scrollToSection(), hero letter springs, sketch model and physics
+scripts/
+  train-sketch.ts       # trains the sketch model, writes src/lib/sketchWeights.json
 .github/workflows/
   deploy.yml            # build and publish to GitHub Pages
 ```
@@ -75,7 +78,8 @@ Page copy and data are hardcoded inside each section component — there is no c
 
 | What                                              | File                                         |
 | ------------------------------------------------- | -------------------------------------------- |
-| Hero heading, intro line, and the three nav cards | `src/components/sections/HeroSection.tsx`    |
+| Hero heading, intro line, and buttons             | `src/components/sections/HeroSection.tsx`    |
+| Drawing game copy                                 | `src/components/sections/PlaySection.tsx`    |
 | Experience entries                                | `src/components/sections/ExperienceSection.tsx` |
 | Degree and English level                          | `src/components/sections/EducationSection.tsx` |
 | Projects (copy, tags, demo and repo links)        | `src/components/sections/ProjectsSection.tsx` |
