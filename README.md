@@ -4,7 +4,7 @@ A single-page, Bauhaus-inspired portfolio for **Faiz Jauzah**: web, mobile, and 
 
 **[Live site](https://faizjauzah.github.io/portfolio/)** · [![Deploy to GitHub Pages](https://github.com/faizjauzah/portfolio/actions/workflows/deploy.yml/badge.svg)](https://github.com/faizjauzah/portfolio/actions/workflows/deploy.yml)
 
-![Portfolio homepage with a large "Faiz Jauzah" heading, a red 3D pointing hand below it, and a yellow tagline](public/preview.png)
+![Portfolio homepage with a large "Faiz Jauzah" heading, a red 3D pointing hand on a blue circle below it, a yellow tagline, and small yellow, blue, red and striped shapes around it](public/preview.png)
 
 ## About this project
 
@@ -14,7 +14,7 @@ I'm Faiz. I build things across web, mobile, and machine learning — from semi-
 
 ## What's inside
 
-- **Playable 3D hero.** A red hand (`public/hand.glb`, three.js) points at the cursor and jabs wherever you click or tap, knocking the letters of the name loose on small hand-written springs.
+- **Playable 3D hero.** A red hand (`public/hand.glb`, three.js) points at the cursor and jabs wherever you click or tap, knocking the letters of the name and the poster shapes behind it loose on small hand-written springs.
 - **Draw-a-shape game.** Sketch a circle, square or triangle and a small neural network guesses it in the browser, then the shape drops onto the board to be thrown around. The network is trained by `scripts/train-sketch.ts` on Google's [Quick, Draw! dataset](https://github.com/googlecreativelab/quickdraw-dataset) (CC BY 4.0).
 - **Experience timeline.** Three roles as bars drawn to scale by month; picking one opens its details, with one dot per student for the teaching role.
 - **Education.** Degree, honours, and English level.

@@ -1,6 +1,7 @@
-import { Component, lazy, Suspense, useCallback, useEffect, useRef, type MouseEvent, type PointerEvent, type ReactNode } from "react";
+import { lazy, Suspense, useCallback, useEffect, useRef, type MouseEvent, type PointerEvent } from "react";
 import type { HandTarget } from "../3d/HandModel";
 import { Button } from "../ui/Button";
+import { HideOnError } from "../ui/HideOnError";
 import { springLetters } from "../../lib/letters";
 import { reducedMotion } from "../../lib/motion";
 import { scrollToSection } from "../../lib/scroll";
@@ -8,21 +9,23 @@ import { scrollToSection } from "../../lib/scroll";
 // three.js is large, so it loads after the text.
 const Hero3DView = lazy(() => import("../3d/Hero3DView").then((m) => ({ default: m.Hero3DView })));
 
-// Without this, a failed 3D chunk or model download blanks the whole page.
-class HideOnError extends Component<{ children: ReactNode }> {
-  state = { failed: false };
-  static getDerivedStateFromError() {
-    return { failed: true };
-  }
-  render() {
-    return this.state.failed ? null : this.props.children;
-  }
-}
-
 // When the fingertip lands, in ms after the poke starts (see the timeline in HandModel).
 const HIT_DELAY = 180;
 // The opening poke runs slower, so nobody misses it.
 const INTRO_PACE = 2.5;
+
+// The poster behind the hand. Entrances use the CSS `translate` property because the springs own `transform`.
+const SHAPES = [
+  // Circle behind the hand, kept below the name so the letters stay readable
+  "left-1/2 -translate-x-[62%] top-[29%] w-[80%] md:-translate-x-[68%] md:top-[41%] md:w-auto md:h-[66%] aspect-square rounded-full bg-[#1040C0] [--from:-100vw_0]",
+  // Triangle above the buttons, as big as the visible part of the top left circle
+  "right-[3%] top-[47%] md:right-[7%] md:top-[58%] h-[11%] md:h-[13%] lg:h-[20%] aspect-square bg-[#D02020] [clip-path:polygon(50%_0,100%_100%,0_100%)] [--from:100vw_0] [--delay:120ms]",
+  // Striped disc, the only thing that moves when idle
+  "hidden md:block right-[24%] top-[45%] h-[20%] aspect-square rounded-full hero-stripes [--from:0_-100vh] [--delay:240ms]",
+  // Accents for the top corners. The left one is a full circle, so no straight edge shows when it gets knocked
+  "hidden md:block left-0 top-0 -translate-x-1/2 -translate-y-1/2 h-[26%] lg:h-[40%] aspect-square rounded-full bg-[#F0C020] [--from:-100%_-100%] [--delay:320ms]",
+  "hidden lg:block right-[7%] top-[5%] h-[7%] aspect-square bg-[#1040C0] [--from:100vw_0] [--delay:400ms]",
+];
 
 export function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -31,7 +34,7 @@ export function HeroSection() {
   const target = useRef<HandTarget>({ x: 0, y: 0, poke: { x: 0, y: 0, at: -Infinity, pace: 1 } });
 
   useEffect(() => {
-    letters.current = springLetters([...nameRef.current!.querySelectorAll<HTMLElement>("[data-letter]")]);
+    letters.current = springLetters([...sectionRef.current!.querySelectorAll<HTMLElement>("[data-letter], [data-shape]")]);
   }, []);
 
   // Viewport pixels to the hand's -1..1 coordinates.
@@ -136,7 +139,12 @@ export function HeroSection() {
         </div>
       </div>
 
-      <div className="bauhaus-dot-pattern absolute inset-0 pointer-events-none z-[-1]" />
+      <div aria-hidden="true" className="absolute inset-0 pointer-events-none z-[-1]">
+        <div className="bauhaus-dot-pattern absolute inset-0" />
+        {SHAPES.map((shape) => (
+          <div key={shape} data-shape className={`hero-shape absolute ${shape}`} />
+        ))}
+      </div>
     </section>
   );
 }

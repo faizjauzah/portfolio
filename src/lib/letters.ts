@@ -3,7 +3,11 @@ type Point = { x: number; y: number };
 const STIFFNESS = 170;
 const DAMPING = 11;
 
-// Hangs each letter on a spring. State per letter is [x px, y px, rotation deg, extra scale].
+// Letters up to this many px tall move freely; bigger things (the hero's shapes) are heavier.
+const LIGHT = 150;
+const lightness = (el: HTMLElement) => Math.min(1, LIGHT / el.offsetHeight);
+
+// Hangs each letter, or background shape, on a spring. State per letter is [x px, y px, rotation deg, extra scale].
 export function springLetters(elements: HTMLElement[]) {
   const letters = elements.map((el) => ({ el, pos: [0, 0, 0, 0], vel: [0, 0, 0, 0] }));
   let cursor: Point | null = null;
@@ -27,7 +31,7 @@ export function springLetters(elements: HTMLElement[]) {
       if (!cursor) return [0, 0, 0, 0];
       const { dx, dy, distance } = from(cursor, letter);
       const reach = letter.el.offsetHeight;
-      const force = Math.max(0, 1 - distance / reach) * reach * 60;
+      const force = Math.max(0, 1 - distance / reach) * reach * 60 * lightness(letter.el) ** 2;
       return [(dx / distance) * force, (dy / distance) * force, (dx / distance) * force * 0.3, 0];
     });
 
@@ -59,11 +63,12 @@ export function springLetters(elements: HTMLElement[]) {
         const { dx, dy, distance } = from(point, letter);
         const reach = letter.el.offsetHeight * 1.2;
         const power = 1 / (1 + (distance / reach) ** 2);
-        const speed = power * letter.el.offsetHeight * 16;
+        const light = lightness(letter.el);
+        const speed = power * letter.el.offsetHeight * 16 * light;
         letter.vel[0] += (dx / distance) * speed;
         letter.vel[1] += (dy / distance) * speed;
-        letter.vel[2] += (Math.random() - 0.5) * power * 1400;
-        letter.vel[3] += power * 6;
+        letter.vel[2] += (Math.random() - 0.5) * power * 1400 * light;
+        letter.vel[3] += power * 6 * light;
       }
       run();
     },
